@@ -1,0 +1,200 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Fractal Poll System</title>
+
+    <!-- 🔥 IMPORTANT FOR MOBILE -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Segoe UI", sans-serif;
+        background: linear-gradient(135deg, #1f1c2c, #928dab);
+        color: white;
+        text-align: center;
+      }
+
+      h1 {
+        margin: 15px 0;
+        font-size: 22px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 500px;
+        margin: auto;
+        padding: 15px;
+      }
+
+      /* 🔐 ADMIN PANEL */
+      .admin {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 12px;
+        border-radius: 10px;
+        margin-bottom: 15px;
+        backdrop-filter: blur(10px);
+      }
+
+      input {
+        width: 45%;
+        padding: 8px;
+        margin: 5px;
+        border-radius: 6px;
+        border: none;
+        outline: none;
+      }
+
+      /* 🔥 BUTTON COLORS FIX */
+      button {
+        padding: 10px 14px;
+        margin: 5px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+        color: white;
+        transition: 0.2s;
+      }
+
+      button:hover {
+        transform: scale(1.05);
+      }
+
+      /* Specific buttons */
+      .btn-login {
+        background: #2196f3;
+      }
+      .btn-start {
+        background: #4caf50;
+      }
+      .btn-end {
+        background: #f44336;
+      }
+      .btn-reset {
+        background: #ff9800;
+      }
+
+      /* 🗳️ OPTIONS */
+      .option {
+        width: 100%;
+        margin: 10px 0;
+        padding: 16px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.1);
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        transition: 0.2s;
+      }
+
+      .option:active {
+        transform: scale(0.97);
+      }
+
+      .option.selected {
+        border: 2px solid #00ffcc;
+        background: rgba(0, 255, 204, 0.25);
+      }
+
+      .option.disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      .bar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 0%;
+        background: rgba(76, 175, 80, 0.5);
+        transition: width 0.5s ease;
+        z-index: 0;
+      }
+
+      .text {
+        position: relative;
+        z-index: 1;
+        font-size: 16px;
+        font-weight: bold;
+      }
+
+      .status {
+        margin-top: 15px;
+        font-size: 16px;
+      }
+
+      /* 📱 MOBILE FIX */
+      @media (max-width: 600px) {
+        input {
+          width: 90%;
+        }
+
+        button {
+          width: 90%;
+        }
+
+        .container {
+          padding: 10px;
+        }
+
+        .option {
+          padding: 18px;
+          font-size: 16px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Fractal Poll System</h1>
+
+    <div class="container">
+      <!-- 🔐 ADMIN -->
+      <div class="admin">
+        <div id="login-section">
+          <input id="username" placeholder="Username" />
+          <input id="password" type="password" placeholder="Password" />
+          <br />
+          <button class="btn-login" onclick="login()">Login</button>
+        </div>
+
+        <div id="admin-controls" style="display: none">
+          <button class="btn-start" onclick="startPoll()">Start</button>
+          <button class="btn-end" onclick="endPoll()">End</button>
+          <button class="btn-reset" onclick="resetPoll()">Reset</button>
+        </div>
+      </div>
+
+      <!-- 🗳️ VOTING -->
+      <div class="option" onclick="vote('A')">
+        <div class="bar" id="bar-A"></div>
+        <div class="text" id="text-A">Option A</div>
+      </div>
+
+      <div class="option" onclick="vote('B')">
+        <div class="bar" id="bar-B"></div>
+        <div class="text" id="text-B">Option B</div>
+      </div>
+
+      <div class="option" onclick="vote('C')">
+        <div class="bar" id="bar-C"></div>
+        <div class="text" id="text-C">Option C</div>
+      </div>
+
+      <div class="option" onclick="vote('D')">
+        <div class="bar" id="bar-D"></div>
+        <div class="text" id="text-D">Option D</div>
+      </div>
+
+      <div class="status" id="status"></div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
