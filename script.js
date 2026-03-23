@@ -45,7 +45,13 @@ function startPoll() {
   fetch(`${BASE_URL}/poll/start`, {
     method: "POST",
     headers: { Authorization: token },
-  });
+  })
+    .then((res) => {
+      if (!res.ok) throw new Error("Retry");
+    })
+    .catch(() => {
+      setTimeout(startPoll, 2000); // retry after 2s
+    });
 }
 
 function endPoll() {
