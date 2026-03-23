@@ -38,34 +38,64 @@ window.onload = () => {
   if (token) {
     document.getElementById("login-section").style.display = "none";
     document.getElementById("admin-controls").style.display = "block";
+  } else {
+    document.getElementById("login-section").style.display = "block";
+    document.getElementById("admin-controls").style.display = "none";
   }
 };
 
-function startPoll() {
-  fetch(`${BASE_URL}/poll/start`, {
+// 🔥 COMMON ADMIN FETCH HANDLER
+function adminFetch(url, retry = true) {
+  return fetch(url, {
     method: "POST",
     headers: { Authorization: token },
   })
     .then((res) => {
-      if (!res.ok) throw new Error("Retry");
+      // 🔴 Invalid session → logout
+      if (res.status === 401 || res.status === 403) {
+        handleInvalidSession();
+        throw new Error("Invalid session");
+      }
+
+      // 🟡 Retry once (for cold start)
+      if (!res.ok && retry) {
+        setTimeout(() => adminFetch(url, false), 2000);
+        throw new Error("Retrying...");
+      }
+
+      return res;
     })
-    .catch(() => {
-      setTimeout(startPoll, 2000); // retry after 2s
-    });
+    .catch((err) => console.log(err.message));
+}
+
+// ---------------------- ADMIN ACTIONS ----------------------
+
+function startPoll() {
+  adminFetch(`${BASE_URL}/poll/start`);
 }
 
 function endPoll() {
-  fetch(`${BASE_URL}/poll/end`, {
-    method: "POST",
-    headers: { Authorization: token },
-  });
+  adminFetch(`${BASE_URL}/poll/end`);
 }
 
 function resetPoll() {
-  fetch(`${BASE_URL}/poll/reset`, {
-    method: "POST",
-    headers: { Authorization: token },
-  });
+  adminFetch(`${BASE_URL}/poll/reset`);
+}
+
+function logout() {
+  localStorage.removeItem("adminToken");
+  token = null;
+
+  document.getElementById("login-section").style.display = "block";
+  document.getElementById("admin-controls").style.display = "none";
+
+  alert("Logged out");
+}
+
+// 🔥 AUTO LOGOUT WHEN TOKEN INVALID
+function handleInvalidSession() {
+  alert("Session expired or invalid. Please login again.");
+  logout();
 }
 
 // ---------------------- STUDENT ----------------------
@@ -73,20 +103,17 @@ function resetPoll() {
 function vote(option) {
   if (hasVoted) return;
 
-  // 🔥 Immediately lock UI (no waiting)
+  // Immediate UI feedback
   hasVoted = true;
 
-  // Disable all options
   document.querySelectorAll(".option").forEach((el) => {
     el.classList.add("disabled");
   });
 
-  // Highlight selected option
   document
     .querySelector(`[onclick="vote('${option}')"]`)
     .classList.add("selected");
 
-  // Send request (background)
   fetch(`${BASE_URL}/poll/vote`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -112,6 +139,20 @@ function updateUI(data) {
   }
 }
 
+// 🔁 RESET UI FUNCTION (IMPORTANT)
+function resetUI() {
+  hasVoted = false;
+
+  document.querySelectorAll(".option").forEach((el) => {
+    el.classList.remove("disabled", "selected");
+  });
+
+  for (let key of ["A", "B", "C", "D"]) {
+    document.getElementById(`bar-${key}`).style.width = "0%";
+    document.getElementById(`text-${key}`).innerText = `Option ${key}`;
+  }
+}
+
 // ---------------------- FETCH LOOP ----------------------
 
 function fetchResults() {
@@ -122,25 +163,21 @@ function fetchResults() {
 
       if (data.status === "Voting in progress") {
         statusEl.innerText = "🟡 Voting in progress...";
-      } else if (data.status === "ENDED") {
-        statusEl.innerText = "✅ Results";
 
-        updateUI(data.result);
-      } else {
-        statusEl.innerText = "⏳ Waiting for poll...";
-
-        // 🔁 Reset UI
-        hasVoted = false;
-
-        document.querySelectorAll(".option").forEach((el) => {
-          el.classList.remove("disabled", "selected");
-        });
-
+        // 🔥 Reset bars when new poll starts
         for (let key of ["A", "B", "C", "D"]) {
           document.getElementById(`bar-${key}`).style.width = "0%";
-          document.getElementById(`text-${key}`).innerText = `Option ${key}`;
         }
+      } else if (data.status === "ENDED") {
+        statusEl.innerText = "✅ Results";
+        updateUI(data.result);
+      } else if (data.status === "IDLE") {
+        statusEl.innerText = "⏳ Waiting for poll...";
+        resetUI();
       }
+    })
+    .catch(() => {
+      console.log("Fetch failed (server cold start)");
     });
 }
 

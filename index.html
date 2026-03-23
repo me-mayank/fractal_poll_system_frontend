@@ -7,152 +7,188 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <style>
-      * {
-        box-sizing: border-box;
-      }
+     /* RESET */
+* {
+  box-sizing: border-box;
+}
 
-      body {
-        margin: 0;
-        font-family: "Segoe UI", sans-serif;
-        background: linear-gradient(135deg, #1f1c2c, #928dab);
-        color: white;
-        text-align: center;
-      }
+/* BODY */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+  color: white;
 
-      h1 {
-        margin: 15px 0;
-        font-size: 22px;
-      }
+  /* 🔥 Gradient overlay for readability */
+  background: linear-gradient(
+    rgba(31, 28, 44, 0.9),
+    rgba(146, 141, 171, 0.9)
+  );
+}
 
-      .container {
-        width: 100%;
-        max-width: 500px;
-        margin: auto;
-        padding: 15px;
-      }
+/* 🔥 FULL BACKGROUND LOGO */
+.bg-logo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
 
-      /* 🔐 ADMIN PANEL */
-      .admin {
-        background: rgba(255, 255, 255, 0.1);
-        padding: 12px;
-        border-radius: 10px;
-        margin-bottom: 15px;
-        backdrop-filter: blur(10px);
-      }
+  background: url("logo.png") no-repeat center;
+  background-size: cover;
 
-      input {
-        width: 45%;
-        padding: 8px;
-        margin: 5px;
-        border-radius: 6px;
-        border: none;
-        outline: none;
-      }
+  opacity: 0.05;         /* adjust: 0.03–0.07 */
+  pointer-events: none;
+  z-index: 0;
+}
 
-      /* 🔥 BUTTON COLORS FIX */
-      button {
-        padding: 10px 14px;
-        margin: 5px;
-        border: none;
-        border-radius: 6px;
-        cursor: pointer;
-        font-weight: bold;
-        color: white;
-        transition: 0.2s;
-      }
+/* CONTENT ABOVE BACKGROUND */
+body > * {
+  position: relative;
+  z-index: 1;
+}
 
-      button:hover {
-        transform: scale(1.05);
-      }
+/* HEADER */
+h1 {
+  margin: 15px 0;
+  font-size: 22px;
+}
 
-      /* Specific buttons */
-      .btn-login {
-        background: #2196f3;
-      }
-      .btn-start {
-        background: #4caf50;
-      }
-      .btn-end {
-        background: #f44336;
-      }
-      .btn-reset {
-        background: #ff9800;
-      }
+/* CONTAINER */
+.container {
+  width: 100%;
+  max-width: 500px;
+  margin: auto;
+  padding: 15px;
+}
 
-      /* 🗳️ OPTIONS */
-      .option {
-        width: 100%;
-        margin: 10px 0;
-        padding: 16px;
-        border-radius: 12px;
-        background: rgba(255, 255, 255, 0.1);
-        cursor: pointer;
-        position: relative;
-        overflow: hidden;
-        transition: 0.2s;
-      }
+/* ADMIN PANEL */
+.admin {
+  background: rgba(255,255,255,0.1);
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  backdrop-filter: blur(10px);
+}
 
-      .option:active {
-        transform: scale(0.97);
-      }
+/* INPUTS */
+input {
+  width: 45%;
+  padding: 8px;
+  margin: 5px;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+}
 
-      .option.selected {
-        border: 2px solid #00ffcc;
-        background: rgba(0, 255, 204, 0.25);
-      }
+/* BUTTON BASE */
+button {
+  padding: 10px 14px;
+  margin: 5px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  color: white;
+  transition: 0.2s;
+}
 
-      .option.disabled {
-        opacity: 0.6;
-        cursor: not-allowed;
-      }
+button:hover {
+  transform: scale(1.05);
+}
 
-      .bar {
-        position: absolute;
-        top: 0;
-        left: 0;
-        height: 100%;
-        width: 0%;
-        background: rgba(76, 175, 80, 0.5);
-        transition: width 0.5s ease;
-        z-index: 0;
-      }
+/* BUTTON COLORS */
+.btn-login { background: #2196F3; }
+.btn-start { background: #4CAF50; }
+.btn-end { background: #f44336; }
+.btn-reset { background: #ff9800; }
+.btn-logout { background: #607d8b; }
 
-      .text {
-        position: relative;
-        z-index: 1;
-        font-size: 16px;
-        font-weight: bold;
-      }
+/* OPTIONS */
+.option {
+  width: 100%;
+  margin: 10px 0;
+  padding: 16px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.1);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: 0.2s;
+}
 
-      .status {
-        margin-top: 15px;
-        font-size: 16px;
-      }
+.option:active {
+  transform: scale(0.97);
+}
 
-      /* 📱 MOBILE FIX */
-      @media (max-width: 600px) {
-        input {
-          width: 90%;
-        }
+/* SELECTED OPTION */
+.option.selected {
+  border: 2px solid #00ffcc;
+  background: rgba(0, 255, 204, 0.25);
+}
 
-        button {
-          width: 90%;
-        }
+/* DISABLED OPTIONS */
+.option.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
 
-        .container {
-          padding: 10px;
-        }
+/* PROGRESS BAR */
+.bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0%;
+  background: rgba(76, 175, 80, 0.5);
+  transition: width 0.5s ease;
+  z-index: 0;
+}
 
-        .option {
-          padding: 18px;
-          font-size: 16px;
-        }
-      }
+/* TEXT */
+.text {
+  position: relative;
+  z-index: 1;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* STATUS */
+.status {
+  margin-top: 15px;
+  font-size: 16px;
+}
+
+/* 📱 MOBILE RESPONSIVE */
+@media (max-width: 600px) {
+
+  input {
+    width: 90%;
+  }
+
+  button {
+    width: 90%;
+  }
+
+  .container {
+    padding: 10px;
+  }
+
+  .option {
+    padding: 18px;
+    font-size: 16px;
+  }
+
+  h1 {
+    font-size: 20px;
+  }
+}
     </style>
   </head>
 
   <body>
     <h1>Fractal Poll System</h1>
+    <div class="bg-logo"></div>
 
     <div class="container">
       <!-- 🔐 ADMIN -->
@@ -168,6 +204,10 @@
           <button class="btn-start" onclick="startPoll()">Start</button>
           <button class="btn-end" onclick="endPoll()">End</button>
           <button class="btn-reset" onclick="resetPoll()">Reset</button>
+        </div>
+
+         <!-- ✅ LOGOUT BUTTON -->
+         <button class="btn-logout" onclick="logout()">Logout</button>
         </div>
       </div>
 
