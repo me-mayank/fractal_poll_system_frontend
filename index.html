@@ -3,215 +3,250 @@
   <head>
     <title>Fractal Poll System</title>
 
-    <!-- 🔥 IMPORTANT FOR MOBILE -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <style>
-     /* RESET */
-* {
-  box-sizing: border-box;
-}
+      * {
+        box-sizing: border-box;
+      }
 
-/* BODY */
-body {
-  margin: 0;
-  font-family: 'Segoe UI', sans-serif;
-  text-align: center;
-  color: white;
+      /* 🔥 FULL HEIGHT FIX */
+      body {
+        margin: 0;
+        font-family: "Segoe UI", sans-serif;
+        text-align: center;
+        color: white;
 
-  /* 🔥 Gradient overlay for readability */
-  background: linear-gradient(
-    rgba(31, 28, 44, 0.9),
-    rgba(146, 141, 171, 0.9)
-  );
-}
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
 
-/* 🔥 FULL BACKGROUND LOGO */
-.bg-logo {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+        background: linear-gradient(
+          rgba(31, 28, 44, 0.9),
+          rgba(146, 141, 171, 0.9)
+        );
+      }
 
-  background: url("logo.png") no-repeat center;
-  background-size: cover;
+      /* BACKGROUND LOGO */
+      .bg-logo {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
 
-  opacity: 0.05;         /* adjust: 0.03–0.07 */
-  pointer-events: none;
-  z-index: 0;
-}
+        background: url("logo.png") no-repeat center;
+        background-size: cover;
 
-/* CONTENT ABOVE BACKGROUND */
-body > * {
-  position: relative;
-  z-index: 1;
-}
+        opacity: 0.05;
+        pointer-events: none;
+        z-index: 0;
+      }
 
-/* HEADER */
-h1 {
-  margin: 15px 0;
-  font-size: 22px;
-}
+      body > * {
+        position: relative;
+        z-index: 1;
+      }
 
-/* CONTAINER */
-.container {
-  width: 100%;
-  max-width: 500px;
-  margin: auto;
-  padding: 15px;
-}
+      /* 🔥 PREMIUM TITLE */
+      h1 {
+        margin: 15px 0 5px 0;
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: 1px;
 
-/* ADMIN PANEL */
-.admin {
-  background: rgba(255,255,255,0.1);
-  padding: 12px;
-  border-radius: 10px;
-  margin-bottom: 15px;
-  backdrop-filter: blur(10px);
-}
+        background: linear-gradient(90deg, #00ffcc, #2196f3);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
 
-/* INPUTS */
-input {
-  width: 45%;
-  padding: 8px;
-  margin: 5px;
-  border-radius: 6px;
-  border: none;
-  outline: none;
-}
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      }
 
-/* BUTTON BASE */
-button {
-  padding: 10px 14px;
-  margin: 5px;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: bold;
-  color: white;
-  transition: 0.2s;
-}
+      /* SUBTITLE */
+      .subtitle {
+        margin-bottom: 10px;
+        font-size: 13px;
+        opacity: 0.7;
+      }
 
-button:hover {
-  transform: scale(1.05);
-}
+      /* CONTAINER */
+      .container {
+        width: 100%;
+        max-width: 500px;
+        padding: 15px;
 
-/* BUTTON COLORS */
-.btn-login { background: #2196F3; }
-.btn-start { background: #4CAF50; }
-.btn-end { background: #f44336; }
-.btn-reset { background: #ff9800; }
-.btn-logout { background: #607d8b; }
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+      }
 
-/* OPTIONS */
-.option {
-  width: 100%;
-  margin: 10px 0;
-  padding: 16px;
-  border-radius: 12px;
-  background: rgba(255,255,255,0.1);
-  cursor: pointer;
-  position: relative;
-  overflow: hidden;
-  transition: 0.2s;
-}
+      /* ADMIN */
+      .admin {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 12px;
+        border-radius: 10px;
+        margin-bottom: 15px;
+        backdrop-filter: blur(10px);
+      }
 
-.option:active {
-  transform: scale(0.97);
-}
+      input {
+        width: 45%;
+        padding: 8px;
+        margin: 5px;
+        border-radius: 6px;
+        border: none;
+        outline: none;
+      }
 
-/* SELECTED OPTION */
-.option.selected {
-  border: 2px solid #00ffcc;
-  background: rgba(0, 255, 204, 0.25);
-}
+      button {
+        padding: 10px 14px;
+        margin: 5px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+        color: white;
+        transition: 0.2s;
+      }
 
-/* DISABLED OPTIONS */
-.option.disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
+      button:hover {
+        transform: scale(1.05);
+      }
 
-/* PROGRESS BAR */
-.bar {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  width: 0%;
-  background: rgba(76, 175, 80, 0.5);
-  transition: width 0.5s ease;
-  z-index: 0;
-}
+      .btn-login {
+        background: #2196f3;
+      }
+      .btn-start {
+        background: #4caf50;
+      }
+      .btn-end {
+        background: #f44336;
+      }
+      .btn-reset {
+        background: #ff9800;
+      }
+      .btn-logout {
+        background: #607d8b;
+      }
 
-/* TEXT */
-.text {
-  position: relative;
-  z-index: 1;
-  font-size: 16px;
-  font-weight: bold;
-}
+      /* STATUS */
+      .status-banner {
+        width: 100%;
+        margin: 10px auto 15px auto;
+        padding: 12px;
+        border-radius: 10px;
+        font-weight: bold;
+        font-size: 15px;
+        transition: 0.3s ease;
+      }
 
-/* STATUS */
-.status {
-  margin-top: 15px;
-  font-size: 16px;
-}
+      .status-idle {
+        background: rgba(255, 193, 7, 0.2);
+        border: 1px solid #ffc107;
+      }
 
-/* 📱 MOBILE RESPONSIVE */
-@media (max-width: 600px) {
+      .status-active {
+        background: rgba(33, 150, 243, 0.2);
+        border: 1px solid #2196f3;
+      }
 
-  input {
-    width: 90%;
-  }
+      .status-ended {
+        background: rgba(76, 175, 80, 0.2);
+        border: 1px solid #4caf50;
+      }
 
-  button {
-    width: 90%;
-  }
+      /* OPTIONS */
+      .option {
+        width: 100%;
+        margin: 10px 0;
+        padding: 16px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.1);
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        transition: 0.2s;
+      }
 
-  .container {
-    padding: 10px;
-  }
+      .option:active {
+        transform: scale(0.97);
+      }
 
-  .option {
-    padding: 18px;
-    font-size: 16px;
-  }
+      .option.selected {
+        border: 2px solid #00ffcc;
+        background: rgba(0, 255, 204, 0.25);
+      }
 
-  h1 {
-    font-size: 20px;
-  }
-}
+      .option.disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      .bar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 0%;
+        background: rgba(76, 175, 80, 0.5);
+        transition: width 0.5s ease;
+        z-index: 0;
+      }
+
+      .text {
+        position: relative;
+        z-index: 1;
+        font-size: 16px;
+        font-weight: bold;
+      }
+
+      /* MOBILE */
+      @media (max-width: 600px) {
+        input {
+          width: 90%;
+        }
+
+        button {
+          width: 90%;
+        }
+
+        .option {
+          padding: 18px;
+        }
+      }
     </style>
   </head>
 
   <body>
-    <h1>Fractal Poll System</h1>
     <div class="bg-logo"></div>
 
+    <h1>Fractal Poll System</h1>
+    <div class="subtitle">Live Classroom Polling System</div>
+
     <div class="container">
-      <!-- 🔐 ADMIN -->
       <div class="admin">
         <div id="login-section">
           <input id="username" placeholder="Username" />
           <input id="password" type="password" placeholder="Password" />
           <br />
-          <button class="btn-login" onclick="login()">Login</button>
+          <button class="btn-login" onclick="login()">Login as Admin</button>
         </div>
 
         <div id="admin-controls" style="display: none">
-          <button class="btn-start" onclick="startPoll()">Start</button>
-          <button class="btn-end" onclick="endPoll()">End</button>
+          <button class="btn-start" onclick="startPoll()">
+            Start Live polling
+          </button>
+          <button class="btn-end" onclick="endPoll()">End Live polling</button>
           <button class="btn-reset" onclick="resetPoll()">Reset</button>
-        </div>
-
-         <!-- ✅ LOGOUT BUTTON -->
-         <button class="btn-logout" onclick="logout()">Logout</button>
+          <br />
+          <button class="btn-logout" onclick="logout()">Logout as Admin</button>
         </div>
       </div>
 
-      <!-- 🗳️ VOTING -->
+      <div id="status" class="status-banner"></div>
+
       <div class="option" onclick="vote('A')">
         <div class="bar" id="bar-A"></div>
         <div class="text" id="text-A">Option A</div>
@@ -231,8 +266,6 @@ button:hover {
         <div class="bar" id="bar-D"></div>
         <div class="text" id="text-D">Option D</div>
       </div>
-
-      <div class="status" id="status"></div>
     </div>
 
     <script src="script.js"></script>
